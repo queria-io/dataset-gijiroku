@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: council_minutes
-title: 地方議会の会議録
-description: |-
-  地方議会の本会議・委員会の会議録を、会議録（minutes.meetings）と発言（minutes.speeches）のテーブルにしたデータセットです。今は東京都の世田谷区・杉並区・目黒区・豊島区・葛飾区の区議会を収録しています。各議会が公開している会議録検索システムから取得しています。
+title:
+  ja: 地方議会の会議録
+  en: Local assembly minutes
+description:
+  ja: |-
+    地方議会の本会議・委員会の会議録を、会議録（minutes.meetings）と発言（minutes.speeches）のテーブルにしたデータセットです。今は東京都の世田谷区・杉並区・目黒区・豊島区・葛飾区の区議会を収録しています。各議会が公開している会議録検索システムから取得しています。
 
-  発言ごとに議会・開会日・会議名・発言者と本文を持ち、会議録 ID で 2 つのテーブルを結合できます。地方公共団体コード（local_government_code）で議会を絞り込めます。source_system は、会議録を取得した会議録検索システムの種類（voices・kensakusystem）です。毎週、各議会の会議録検索システムから直近の分を取り直し、まだ無い会議録を追記します。
+    発言ごとに議会・開会日・会議名・発言者と本文を持ち、会議録 ID で 2 つのテーブルを結合できます。地方公共団体コード（local_government_code）で議会を絞り込めます。source_system は、会議録を取得した会議録検索システムの種類（voices・kensakusystem）です。毎週、各議会の会議録検索システムから直近の分を取り直し、まだ無い会議録を追記します。
 
-  出典：各区議会の会議録検索システム（世田谷区・杉並区は VOICES、目黒区・豊島区・葛飾区は kensakusystem.jp）から取得・加工したものです。
+    出典：各区議会の会議録検索システム（世田谷区・杉並区は VOICES、目黒区・豊島区・葛飾区は kensakusystem.jp）から取得・加工したものです。
+  en: |-
+    A dataset of the minutes of plenary sessions and committee meetings of local assemblies, provided as a minutes table (minutes.meetings) and a speeches table (minutes.speeches). It currently covers the ward assemblies of Setagaya, Suginami, Meguro, Toshima, and Katsushika in Tokyo. The data is retrieved from the minutes search system each assembly publishes.
+
+    Each speech has the assembly, opening date, meeting name, speaker, and text. The two tables join on the minutes ID. You can filter by assembly with the local government code (local_government_code). source_system is the type of minutes search system the minutes were retrieved from (voices or kensakusystem). Every week, the dataset fetches the latest minutes again from each assembly's minutes search system and adds minutes that are not yet in it.
+
+    Source: Minutes search systems of the ward assemblies (VOICES for Setagaya and Suginami, kensakusystem.jp for Meguro, Toshima, and Katsushika). Retrieved and processed by Queria.
 image: cover.png
 topics:
   - 地方議会

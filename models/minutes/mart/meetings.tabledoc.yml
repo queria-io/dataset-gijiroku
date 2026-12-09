@@ -1,16 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地方議会の会議録
-description: |-
-  地方議会の本会議・委員会の会議録です。1 行が会議の 1 日分の会議録です。
+title:
+  ja: 地方議会の会議録
+  en: Local assembly minutes
+description:
+  ja: |-
+    地方議会の本会議・委員会の会議録です。1 行は、会議 1 日分の会議録です。
 
-  - 発言は minutes.speeches にあり、meeting_id で結合できます
-  - local_government_code（地方公共団体コード）で議会を絞り込めます
-  - source_system で、会議録を取得した会議録検索システムの種類を絞り込めます
+    - 発言は minutes.speeches にあり、meeting_id で結合できます
+    - local_government_code（地方公共団体コード）で議会を絞り込めます
+    - source_system で、会議録を取得した会議録検索システムの種類を絞り込めます
+  en: |-
+    Minutes of plenary sessions and committee meetings of local assemblies. Each row is the minutes of one meeting day.
+
+    - Speeches are in minutes.speeches and join on meeting_id.
+    - Filter by assembly with local_government_code (local government code).
+    - Filter by source_system to select the type of minutes search system the minutes were retrieved from.
 primary_key: [meeting_id]
 columns:
   - name: meeting_id
     title: 会議録 ID
-    description: 取得元のシステム（source_system）・地方公共団体コード・会議録検索システムのファイル名を「:」でつないだ ID。システムが違えば同じ ID にならない
+    description: 取得元のシステム（source_system）・地方公共団体コード・会議録検索システムのファイル名を「:」で連結した ID。取得元のシステムが違えば同じ ID にならない
   - name: source_system
     title: 取得元のシステム
     description: 会議録を取得した会議録検索システムの種類。voices は VOICES（世田谷区・杉並区）、kensakusystem は kensakusystem.jp（目黒区・豊島区・葛飾区）
