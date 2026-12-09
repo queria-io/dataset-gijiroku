@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: gijiroku
-title: 地方議会の会議録（VOICES）
-description: |-
-  会議録検索システム VOICES で公開されている地方議会の本会議・委員会の会議録を、会議録（minutes.meetings）と発言（minutes.speeches）のテーブルにしたデータセットです。今は東京都の世田谷区・杉並区の区議会を収録しています。
+title:
+  ja: 地方議会の会議録（VOICES）
+  en: Local assembly minutes (VOICES)
+description:
+  ja: |-
+    会議録検索システム VOICES で公開されている地方議会の本会議・委員会の会議録を、会議録（minutes.meetings）と発言（minutes.speeches）のテーブルにしたデータセットです。今は東京都の世田谷区・杉並区の区議会を収録しています。
 
-  発言ごとに議会・開会日・会議名・発言者と本文を持ち、会議録 ID で 2 つのテーブルを結合できます。地方公共団体コード（lg_code）で議会を絞り込めます。毎週、各議会の会議録検索システムから今年と昨年の分を取り直し、まだ無い会議録を追記します。
+    発言ごとに議会・開会日・会議名・発言者と本文を持ち、会議録 ID で 2 つのテーブルを結合できます。地方公共団体コード（lg_code）で議会を絞り込めます。毎週、各議会の会議録検索システムから今年と昨年の分を取り直し、まだ無い会議録を追記します。
 
-  出典：世田谷区議会・杉並区議会の会議録検索システムから取得・加工したものです。
+    出典：世田谷区議会・杉並区議会の会議録検索システムから取得・加工したものです。
+  en: |-
+    A dataset of the minutes of plenary sessions and committee meetings of local assemblies published in the minutes search system VOICES, as a minutes table (minutes.meetings) and a speeches table (minutes.speeches). It currently has the ward assemblies of Setagaya and Suginami in Tokyo.
+
+    Each speech has the assembly, opening date, meeting name, speaker, and text. The two tables join on the minutes ID. You can filter by assembly with the local government code (lg_code). Every week, the dataset fetches this year's and last year's minutes again from each assembly's minutes search system and adds minutes that are not yet in it.
+
+    Source: Retrieved and processed from the minutes search systems of the Setagaya Ward Assembly and the Suginami Ward Assembly.
 image: cover.png
 topics:
   - 地方議会
