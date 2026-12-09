@@ -1,8 +1,8 @@
-{# 取得した発言 (data/minutes/<地方公共団体コード>/<年>.ndjson.gz)。pipelines が書いた項目をそのまま読む #}
+{# 会議録検索システム VOICES から取得した発言 (data/voices/<地方公共団体コード>/<年>.ndjson.gz)。pipelines が書いた項目をそのまま読む #}
 
 select *
 from read_json(
-    'data/minutes/*/*.ndjson.gz',
+    'data/voices/*/*.ndjson.gz',
     format = 'newline_delimited',
     columns = {
         lg_code: 'VARCHAR', assembly: 'VARCHAR', file_name: 'VARCHAR', session: 'VARCHAR',

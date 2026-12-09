@@ -5,7 +5,13 @@ models:
     columns:
       - name: meeting_id
         data_tests: [unique, not_null]
-      - name: lg_code
+      - name: source_system
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [voices, kensakusystem]
+      - name: local_government_code
         data_tests: [not_null]
       - name: date
         data_tests: [not_null]
@@ -20,5 +26,11 @@ models:
               arguments:
                 to: ref('meetings')
                 field: meeting_id
+      - name: source_system
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [voices, kensakusystem]
       - name: speech_order
         data_tests: [not_null]

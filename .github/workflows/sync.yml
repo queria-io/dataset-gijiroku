@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # 会議録は開会から数か月たって登録される。毎週月曜 05:00 JST に直近 2 年分を取り直す
+    # 会議録は開会から数か月たって登録される。毎週月曜 05:00 JST に直近 2 年分を取り直す（2 つのシステム）
     - cron: "0 20 * * 0"
   workflow_dispatch:
 
@@ -20,8 +20,9 @@ jobs:
       id-token: write
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
-      dataset_name: gijiroku
-      # 過去分は手元で GIJIROKU_YEARS=0 にして取る。Sync は今年と昨年の分だけ
-      timeout_minutes: 150
+      dataset_name: council_minutes
+      # 過去分は手元で MINUTES_YEARS=0 にして取る。Sync は直近 2 年分だけ。
+      # 2 つのシステムを続けて取る。直近の成功ランの実測は VOICES 側が約 20 分、kensakusystem.jp 側が最大約 110 分
+      timeout_minutes: 240
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

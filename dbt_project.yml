@@ -1,20 +1,23 @@
-name: "gijiroku"
+name: "council_minutes"
 version: "1.0.0"
 
-profile: "gijiroku"
+profile: "council_minutes"
 
 model-paths: ["models"]
 macro-paths: ["shared/macros"]
+
+vars:
+  public_names: true
 
 clean-targets:
   - "target"
   - "dbt_packages"
 
 models:
-  gijiroku:
-    +database: gijiroku
+  council_minutes:
+    +database: council_minutes
     +materialized: table
-    # raw は取得したまま、stg は ID の付与と重複の除外。どちらも mart の SQL に展開し、テーブルは作らない
+    # raw は取得したままで取得元のシステムごと、stg は列名と ID をそろえて重複を除く。どちらも mart の SQL に展開し、テーブルは作らない
     minutes:
       raw:
         +materialized: ephemeral

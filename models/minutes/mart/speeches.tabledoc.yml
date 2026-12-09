@@ -14,7 +14,11 @@ columns:
   - name: meeting_id
     title: 会議録 ID
     description: minutes.meetings と結合できる
-  - name: lg_code
+  - name: source_system
+    title: 取得元のシステム
+    description: 会議録を取得した会議録検索システムの種類。voices は VOICES（世田谷区・杉並区）、kensakusystem は kensakusystem.jp（目黒区・豊島区・葛飾区）
+    dimension: categorical
+  - name: local_government_code
     title: 地方公共団体コード
     entity: city
   - name: assembly
@@ -28,12 +32,12 @@ columns:
     description: 会議録の中での順番。0 は会議録の冒頭
   - name: speaker
     title: 発言者
-    description: 会議録の表記から、名前と役職の間の全角スペースを半角にし、括弧の中の空白を除いたもの。例 議長（木梨もりよし議員）、二十五番（中塚さちよ議員）、石川ナオミ 議長。会議録の冒頭と日程の朗読は NULL
+    description: 会議録の表記から空白だけを整えたもの。例 議長（木梨もりよし議員）、二十五番（中塚さちよ議員）、石川ナオミ 議長（世田谷区・杉並区）、鈴木まさし議長、１９番（西村ちほ議員）（目黒区・豊島区・葛飾区）。世田谷区・杉並区の会議録の冒頭と日程の朗読は NULL
   - name: speech
     title: 発言
     description: 発言の本文。発言者の表記は除く
-  - name: speech_url
-    title: 発言の URL
+  - name: source_url
+    title: 出典の URL
     description: 会議録検索システムでこの発言を開く URL
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時
