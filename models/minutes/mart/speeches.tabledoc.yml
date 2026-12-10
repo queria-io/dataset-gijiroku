@@ -1,20 +1,33 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地方議会の発言
-description: |-
-  地方議会の本会議・委員会での発言です。1 行が 1 発言です。
+title:
+  ja: 地方議会の発言
+  en: Local assembly speeches
+description:
+  ja: |-
+    地方議会の本会議・委員会での発言です。1 行が 1 発言です。
 
-  - speech_order が 0 の行は、出席者・議事日程などを載せた会議録の冒頭です
-  - 会議録の情報は minutes.meetings にあり、meeting_id で結合できます
-  - 語を含む発言は speech の LIKE で検索できます
+    - speech_order が 0 の行は、出席者・議事日程などを載せた会議録の冒頭です
+    - 会議録の情報は minutes.meetings にあり、meeting_id で結合できます
+    - 特定の語を含む発言は、speech 列に LIKE を使って検索できます
+  en: |-
+    Speeches made in plenary sessions and committee meetings of local assemblies. Each row is one speech.
+
+    - A row with speech_order 0 is the opening of the minutes, which lists attendees and the agenda.
+    - Information about the minutes is in minutes.meetings and joins on meeting_id.
+    - To find speeches containing a given word, search the speech column with LIKE.
 primary_key: [speech_id]
 columns:
   - name: speech_id
     title: 発言 ID
-    description: 会議録 ID と発言番号を「:」でつないだ ID
+    description: 会議録 ID と発言番号を「:」で連結した ID
   - name: meeting_id
     title: 会議録 ID
     description: minutes.meetings と結合できる
-  - name: lg_code
+  - name: source_system
+    title: 取得元のシステム
+    description: 会議録を取得した会議録検索システムの種類。voices は VOICES（世田谷区・杉並区）、kensakusystem は kensakusystem.jp（目黒区・豊島区・葛飾区）
+    dimension: categorical
+  - name: local_government_code
     title: 地方公共団体コード
     entity: city
   - name: assembly
@@ -28,12 +41,12 @@ columns:
     description: 会議録の中での順番。0 は会議録の冒頭
   - name: speaker
     title: 発言者
-    description: 会議録の表記から、名前と役職の間の全角スペースを半角にし、括弧の中の空白を除いたもの。例 議長（木梨もりよし議員）、二十五番（中塚さちよ議員）、石川ナオミ 議長。会議録の冒頭と日程の朗読は NULL
+    description: 会議録の表記から空白だけを正規化したもの。例 議長（木梨もりよし議員）、二十五番（中塚さちよ議員）、石川ナオミ 議長（世田谷区・杉並区）、鈴木まさし議長、１９番（西村ちほ議員）（目黒区・豊島区・葛飾区）。世田谷区・杉並区の会議録の冒頭と日程の朗読は NULL
   - name: speech
     title: 発言
     description: 発言の本文。発言者の表記は除く
-  - name: speech_url
-    title: 発言の URL
+  - name: source_url
+    title: 出典の URL
     description: 会議録検索システムでこの発言を開く URL
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時
