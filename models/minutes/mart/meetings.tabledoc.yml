@@ -18,31 +18,65 @@ description:
 primary_key: [meeting_id]
 columns:
   - name: meeting_id
-    title: 会議録 ID
-    description: 取得元のシステム（source_system）・地方公共団体コード・会議録検索システムのファイル名を「:」で連結した ID。取得元のシステムが違えば同じ ID にならない
+    title:
+      ja: 会議録 ID
+      en: Minutes ID
+    description:
+      ja: 取得元のシステム（source_system）・地方公共団体コード・会議録検索システムのファイル名を「:」で連結した ID。取得元のシステムが違えば同じ ID にならない
+      en: ID concatenating the source system (source_system), local government code and the meeting record search system file name with ":" (colon). Different source systems never yield the same ID
   - name: source_system
-    title: 取得元のシステム
-    description: 会議録を取得した会議録検索システムの種類。voices は VOICES（世田谷区・杉並区）、kensakusystem は kensakusystem.jp（目黒区・豊島区・葛飾区）
+    title:
+      ja: 取得元のシステム
+      en: Source system
+    description:
+      ja: 会議録を取得した会議録検索システムの種類。voices は VOICES（世田谷区・杉並区）、kensakusystem は kensakusystem.jp（目黒区・豊島区・葛飾区）
+      en: Type of meeting record search system from which the record was obtained. voices is VOICES (Setagaya, Suginami), kensakusystem is kensakusystem.jp (Meguro, Toshima, Katsushika)
     dimension: categorical
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 6 桁（検査数字つき）
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁（検査数字つき）
+      en: 6 digits (with check digit)
     entity: city
   - name: assembly
-    title: 議会名
+    title:
+      ja: 議会名
+      en: Assembly name
   - name: session
-    title: 会議
-    description: 例 令和　７年第４回定例会（世田谷区）、令和 8年 第1回定例会（目黒区）
+    title:
+      ja: 会議
+      en: Meeting
+    description:
+      ja: 例 令和　７年第４回定例会（世田谷区）、令和 8年 第1回定例会（目黒区）
+      en: 'Examples: "令和　７年第４回定例会" (4th regular session of 2025) (Setagaya), "令和 8年 第1回定例会" (1st regular session of 2026) (Meguro)'
   - name: meeting_name
-    title: 会議名
-    description: 例 令和　７年第４回定例会 11月19日-26号（世田谷区）、令和 8年第1回定例会（第1日 2月17日）（目黒区）
+    title:
+      ja: 会議名
+      en: Meeting name
+    description:
+      ja: 例 令和　７年第４回定例会 11月19日-26号（世田谷区）、令和 8年第1回定例会（第1日 2月17日）（目黒区）
+      en: 'Examples: "令和　７年第４回定例会 11月19日-26号" (4th regular session of 2025, November 19, No. 26) (Setagaya), "令和 8年第1回定例会（第1日 2月17日）" (1st regular session of 2026, day 1, February 17) (Meguro)'
   - name: date
-    title: 開会日
+    title:
+      ja: 開会日
+      en: Session opening date
   - name: speeches
-    title: 発言数
-    description: 会議録の冒頭（speech_order 0）を含む
+    title:
+      ja: 発言数
+      en: Number of speeches
+    description:
+      ja: 会議録の冒頭（speech_order 0）を含む
+      en: Includes the opening of the meeting record (speech_order 0)
   - name: source_url
-    title: 出典の URL
-    description: 会議録検索システムでこの会議録を開く URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: 会議録検索システムでこの会議録を開く URL
+      en: URL that opens this meeting record in the meeting record search system
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
