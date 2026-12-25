@@ -72,4 +72,6 @@ spatial_coverage: [JP]
 update_frequency: weekly
 schemas:
   - name: minutes
-    title: 会議録
+    title:
+      ja: 会議録
+      en: Meeting minutes
